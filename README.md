@@ -1,37 +1,36 @@
-# Wheat Sales Trend Clustering
+# Wheat Sales Clustering
 
-An unsupervised machine learning project exploring historical annual wheat sales measurements across countries. It uses PCA and clustering to identify groups with similar patterns.
+For this project, I wanted to see if countries could be grouped based on how their wheat sales changed over the years. The dataset I worked with contained 207 countries and annual sales data from 1990 to 2007.
 
-## Dataset and approach
+Since there were 18 features, I used PCA to reduce them to two dimensions before applying clustering.
 
-- The original notebook analyzed 207 country-level rows from 1990 to 2007 (18 annual features).
-- Removed comma separators from numeric strings and standardized the annual values.
-- Reduced 18 features to two principal components using PCA.
-- Used the elbow method as a heuristic for choosing `k = 3` for K-Means.
-- Visualized clusters in two dimensions and examined Ward-linkage hierarchical clustering as a complementary method.
-- Explored the two principal components through their year-by-year loadings.
+## Approach
 
-## Findings from the original notebook
+1. Cleaned the data and scaled the yearly values using StandardScaler.
+2. Applied PCA and checked how much variance each component explained.
+3. Used the elbow method to choose three clusters for K-Means.
+4. Plotted the clusters and also tried hierarchical clustering using Ward linkage.
 
-| Measure | Result |
-| --- | ---: |
-| Countries | 207 |
-| Years included | 1990–2007 |
-| Variance explained by PC1 | 92.04% |
-| Cumulative variance explained by PC1 + PC2 | 97.74% |
-| Chosen K-Means cluster count | 3 |
-| Original cluster sizes | 141, 50, 16 |
+## Results
 
-The first two components retained nearly 98% of the variance, making the two-dimensional visualization useful. Cluster IDs are arbitrary, so interpretations should be checked against the group profiles rather than presumed from ID alone. These results are retained from the original notebook; they have not been recomputed for this portfolio edition. The cluster profile cell now explicitly uses the converted numeric features for all years and should be rerun.
+- PC1 explained 92.04% of the variance.
+- The first two components together explained 97.74%.
+- K-Means with three clusters produced groups of 141, 50 and 16 countries in my original run.
 
-## Reproduce the project
+I found it interesting that the data could be reduced from 18 features to two while still retaining almost all its variance. The cluster numbers don't inherently mean low, medium or high sales; the average sales of each group need to be checked to interpret them.
 
-1. Install the Python dependencies with `pip install -r requirements.txt`.
-2. Obtain an authorized copy of `Project_Data_2.csv` and place it beside the notebook. It must have the initial country column named `Sales of Wheat in tons` plus annual columns `1990` through `2007`.
-3. Open `wheat_sales_clustering.ipynb` in Jupyter or Google Colab and run the cells from top to bottom.
+The above results are from my original notebook. The cluster profile calculation has been updated to include all 18 numeric years, so that cell needs to be rerun.
 
-The original dataset is not bundled, and its source and redistribution terms have not yet been independently verified. No public dataset download is claimed. Scikit-learn versions may affect initialization and cluster assignments.
+## Running the notebook
 
-## Tools
+Install the required libraries:
 
-Python, NumPy, Pandas, Scikit-learn, SciPy, Matplotlib, Jupyter/Google Colab.
+```bash
+pip install -r requirements.txt
+```
+
+Place an authorized copy of `Project_Data_2.csv` next to [wheat_sales_clustering.ipynb](wheat_sales_clustering.ipynb) and run it in Jupyter or Google Colab. The first column should be `Sales of Wheat in tons`, followed by the years 1990–2007.
+
+The CSV isn't included because its original source and permission for redistribution haven't been verified.
+
+**Libraries:** Pandas, NumPy, Scikit-learn, SciPy and Matplotlib.
